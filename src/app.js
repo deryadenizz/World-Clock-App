@@ -61,6 +61,8 @@ function currentLocation() {
   setInterval(currentLocationTime, 1000);
 }
 
+let cityInterval;
+
 function updateCity(event) {
   function updateCityTime() {
     let cityTimezone = event.target.value;
@@ -81,15 +83,14 @@ function updateCity(event) {
       <div><a href="/">Turn back to Home</a></div>
       `;
   }
+  clearInterval(cityInterval);
   updateCityTime();
-  setInterval(updateCityTime, 1000);
+  cityInterval = setInterval(updateCityTime, 1000);
 }
 
 updateTime();
 setInterval(updateTime, 1000);
-setInterval(updateCity, 1000);
 let citySelect = document.querySelector("#city");
 citySelect.addEventListener("change", updateCity);
 
 currentLocation();
-setInterval(currentLocation, 1000);
